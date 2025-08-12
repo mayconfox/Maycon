@@ -300,7 +300,7 @@ async def get_dashboard_stats():
 
 @api_router.get("/dashboard/expiring-soon")
 async def get_expiring_products():
-    six_months_from_now = date.today().replace(month=date.today().month + 6 if date.today().month <= 6 else date.today().month - 6)
+    six_months_from_now = datetime.date.today().replace(month=datetime.date.today().month + 6 if datetime.date.today().month <= 6 else datetime.date.today().month - 6)
     
     batches = await db.product_batches.find({
         "expiration_date": {"$lte": six_months_from_now, "$gte": date.today()},
