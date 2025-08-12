@@ -63,8 +63,8 @@ class ProductBatch(BaseModel):
     product_id: str
     quantity: int
     purchase_price: float
-    expiration_date: Optional[date] = None
-    purchase_date: date = Field(default_factory=date.today)
+    expiration_date: Optional[datetime.date] = None
+    purchase_date: datetime.date = Field(default_factory=datetime.date.today)
     remaining_quantity: int  # Will be same as quantity initially
 
 class BatchCreate(BaseModel):
