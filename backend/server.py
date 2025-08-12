@@ -303,7 +303,7 @@ async def get_expiring_products():
     six_months_from_now = datetime.date.today().replace(month=datetime.date.today().month + 6 if datetime.date.today().month <= 6 else datetime.date.today().month - 6)
     
     batches = await db.product_batches.find({
-        "expiration_date": {"$lte": six_months_from_now, "$gte": date.today()},
+        "expiration_date": {"$lte": six_months_from_now, "$gte": datetime.date.today()},
         "remaining_quantity": {"$gt": 0}
     }).sort("expiration_date", 1).to_list(1000)
     
