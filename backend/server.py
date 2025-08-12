@@ -323,7 +323,7 @@ async def get_expiring_products():
 @api_router.get("/dashboard/expired")
 async def get_expired_products():
     batches = await db.product_batches.find({
-        "expiration_date": {"$lt": date.today()},
+        "expiration_date": {"$lt": datetime.date.today()},
         "remaining_quantity": {"$gt": 0}
     }).sort("expiration_date", 1).to_list(1000)
     
