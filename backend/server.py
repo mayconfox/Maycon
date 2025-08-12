@@ -315,7 +315,7 @@ async def get_expiring_products():
             result.append({
                 "product": Product(**product),
                 "batch": ProductBatch(**batch),
-                "days_until_expiry": (batch["expiration_date"] - date.today()).days
+                "days_until_expiry": (batch["expiration_date"] - datetime.date.today()).days
             })
     
     return result
