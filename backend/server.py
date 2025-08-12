@@ -279,7 +279,7 @@ async def get_dashboard_stats():
     
     # Count expired products
     expired_batches = await db.product_batches.find({
-        "expiration_date": {"$lt": date.today()},
+        "expiration_date": {"$lt": datetime.date.today()},
         "remaining_quantity": {"$gt": 0}
     }).to_list(1000)
     expired_products = len(set(batch["product_id"] for batch in expired_batches))
