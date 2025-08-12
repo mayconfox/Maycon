@@ -205,7 +205,7 @@ async def add_purchase(batch: BatchCreate):
     
     batch_dict = batch.dict()
     if not batch_dict.get("purchase_date"):
-        batch_dict["purchase_date"] = date.today()
+        batch_dict["purchase_date"] = datetime.date.today()
     
     batch_dict["remaining_quantity"] = batch_dict["quantity"]
     batch_obj = ProductBatch(**batch_dict)
