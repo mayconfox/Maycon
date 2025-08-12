@@ -71,8 +71,8 @@ class BatchCreate(BaseModel):
     product_id: str
     quantity: int
     purchase_price: float
-    expiration_date: Optional[datetime.date] = None
-    purchase_date: Optional[datetime.date] = None
+    expiration_date: Optional[datetime] = None
+    purchase_date: Optional[datetime] = None
 
 class Sale(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
