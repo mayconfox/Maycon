@@ -269,17 +269,17 @@ async def get_dashboard_stats():
     total_value = sum(p["total_quantity"] * p["weighted_average_cost"] for p in products)
     
     # Count products near expiry (next 6 months)
-    six_months_from_now = datetime.date.today().replace(month=datetime.date.today().month + 6 if datetime.date.today().month <= 6 else datetime.date.today().month - 6)
+    six_months_from_now = datetime.utcnow().replace(month=datetime.utcnow().month + 6 if datetime.utcnow().month <= 6 else datetime.utcnow().month - 6)
     
     batches_near_expiry = await db.product_batches.find({
-        "expiration_date": {"$lte": six_months_from_now, "$gte": datetime.date.today()},
+        "expiration_date": {"$lte": six_months_from_now, "$gte": datetime.utcnow()},
         "remaining_quantity": {"$gt": 0}
     }).to_list(1000)
     products_near_expiry = len(set(batch["product_id"] for batch in batches_near_expiry))
     
     # Count expired products
     expired_batches = await db.product_batches.find({
-        "expiration_date": {"$lt": datetime.date.today()},
+        "expiration_date": {"$lt": datetime.utcnow()},
         "remaining_quantity": {"$gt": 0}
     }).to_list(1000)
     expired_products = len(set(batch["product_id"] for batch in expired_batches))
